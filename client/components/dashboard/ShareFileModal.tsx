@@ -31,7 +31,8 @@ export function ShareFileModal({
   const [showPassword, setShowPassword] = useState(false);
 
   const generateShareUrl = () => {
-    return `${window.location.origin}/share/${fileId}`;
+    const appUrl = import.meta.env.VITE_APP_URL || window.location.origin;
+    return `${appUrl}/share/${fileId}`;
   };
 
   const handleShare = async () => {
